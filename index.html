@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SonicWave - Music Player</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <h2 class="logo">Sonic<span>Wave.</span></h2>
+
+    <h4>MENU</h4>
+    <a href="#" class="nav active">🏠 Home</a>
+    <a href="#songs" class="nav">🎵 Discover</a>
+    <a href="#favorites" class="nav">❤️ Favorites</a>
+
+    <h4>YOUR MUSIC</h4>
+    <a href="#songs" class="nav">🎧 All Songs</a>
+    <a href="#upload" class="nav">📁 Upload Music</a>
+
+    <div class="sidebar-bottom">
+      <h3>Music is Life 🎶</h3>
+      <p>Enjoy your favorite music.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h2>Discover Music</h2>
+        <p>Find your favorite sounds.</p>
+      </div>
+
+      <input type="search" id="search"
+        placeholder="🔍 Search songs...">
+    </header>
+
+    <section class="banner">
+      <div>
+        <p>YOUR MUSIC YOUR WORLD</p>
+        <h1>Feel The <span>Music.</span></h1>
+        <p>Discover new sounds and enjoy every moment.</p>
+        <a href="#songs" class="banner-btn">Explore Music →</a>
+      </div>
+      <div class="banner-icon">🎧</div>
+    </section>
+
+    <section class="section" id="songs">
+      <div class="section-heading">
+        <h2>Popular Songs</h2>
+        <span id="songCount">0 Songs</span>
+      </div>
+
+      <div class="song-grid" id="songGrid"></div>
+    </section>
+
+    <section class="section" id="favorites">
+      <div class="section-heading">
+        <h2>❤️ Your Favorites</h2>
+      </div>
+      <div class="song-grid" id="favoriteGrid"></div>
+    </section>
+
+    <section class="section upload-section" id="upload">
+      <h2>Upload Your Music 🎵</h2>
+      <p>Select MP3 audio files from your device.</p>
+      <label class="upload-btn">
+        + Upload Songs
+        <input type="file" id="fileInput" accept="audio/*" multiple hidden>
+      </label>
+    </section>
+
+  </main>
+</div>
+
+<footer class="player">
+
+  <div class="current-song">
+    <div class="mini-cover" id="miniCover">🎵</div>
+    <div>
+      <h4 id="currentTitle">Select a song</h4>
+      <p id="currentArtist">SonicWave</p>
+    </div>
+    <button id="playerHeart">♡</button>
+  </div>
+
+  <div class="controls">
+    <div class="control-buttons">
+      <button id="prev">⏮</button>
+      <button id="play" class="play-btn">▶</button>
+      <button id="next">⏭</button>
+    </div>
+
+    <div class="progress-area">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progress" value="0" min="0" max="100">
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+
+  <div class="volume-area">
+    🔊
+    <input type="range" id="volume" min="0" max="1"
+      step="0.01" value="0.8">
+  </div>
+
+</footer>
+
+<audio id="audio"></audio>
+
+<script src="index.js"></script>
+</body>
+</html>
+
